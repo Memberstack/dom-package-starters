@@ -15,6 +15,9 @@ membership site in about a minute.
 | [`astro`](./starters/astro) | Astro 5, one auth island |
 | [`angular`](./starters/angular) | Angular 19, standalone APIs |
 
+**Charging for access?** See [`examples/nextjs-paid-memberships`](./examples/nextjs-paid-memberships): a
+Next.js site with Stripe Checkout and paid pages that are checked on the server.
+
 ## Getting one
 
 The easiest way is from the Memberstack dashboard, under **Getting Started**. It fills your public
@@ -111,6 +114,11 @@ env path and setup file from that starter. Nothing to keep in step, and nothing 
 
 ```
 starters/     the starter projects, one directory per framework
+examples/     complete example apps, not offered in the dashboard
 scripts/      the generator that produces dist/ and manifest.json
 dist/         generated bundles the dashboard fetches, not edited by hand
 ```
+
+## License
+
+[MIT](./LICENSE)
