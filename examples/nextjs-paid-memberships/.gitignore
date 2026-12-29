@@ -1,0 +1,14 @@
+/node_modules
+/.next/
+/out/
+/build
+/test-results/
+/playwright-report/
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+.DS_Store
+
+# Your keys. .env.example holds only names and placeholders.
+.env*
+!.env.example
