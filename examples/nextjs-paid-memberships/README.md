@@ -75,16 +75,18 @@ if (!hasPlan(session, proPlanId())) return json({ error: "This issue needs the P
 | `app/pricing/buy-button.tsx` | Starts Stripe Checkout |
 | `app/welcome/page.tsx` | Where Stripe returns. Waits for the plan, not for the URL |
 | `app/account/page.tsx` | Current plan, end date and the billing portal |
-| `lib/issues.ts` | The demo content. Replace it with your database or CMS |
+| `lib/issues.ts` | The demo content. Replace it with your database or CMS, and keep paid content out of public repositories |
 | `lib/access.ts` | Tells "hasn't paid" apart from "paid, but hasn't verified their email" |
 | `lib/plans.ts` | The plan and price IDs |
 
 ## When someone cancels
 
-They cancel in Stripe's portal, from the account page. They keep Pro until the end of the period they
-paid for, and the account page shows that date. After that, Memberstack stops listing the plan and the
-gate closes. The server remembers each answer for up to 30 seconds, so allow that long for a change
-to show.
+They cancel in Stripe's portal, from the account page. By default, they keep Pro until the end of the
+period they paid for, and the account page shows that date. To end access right away instead, turn on
+**Cancel subscriptions immediately** in Memberstack under **Settings → Stripe**.
+
+Once the plan ends, Memberstack stops listing it and the gate closes. The server remembers each answer
+for up to 30 seconds, so allow that long for a change to show.
 
 ## If you require a verified email
 
@@ -105,8 +107,8 @@ keys and take no payments. They don't replace one real purchase in Test Mode bef
 
 ## Go live
 
-Create the app's live keys, then set all four variables on your host to their live values. Live keys
-start with `pk_` and `sk_`, without `sb`. Don't mix live and test keys.
+Set all four variables on your host, with your live keys in place of the test ones. Live keys start with
+`pk_` and `sk_`, without `sb`. Don't mix live and test keys. The plan and price IDs stay the same.
 
 ## Learn more
 
