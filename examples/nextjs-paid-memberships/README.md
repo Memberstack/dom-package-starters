@@ -105,8 +105,8 @@ keys and take no payments. They don't replace one real purchase in Test Mode bef
 
 ## Go live
 
-Create the app's live keys, then set all four variables on your host to their live values. Live keys
-start with `pk_` and `sk_`, without `sb`. Don't mix live and test keys.
+Set all four variables on your host, with your live keys in place of the test ones. Live keys start with
+`pk_` and `sk_`, without `sb`. Don't mix live and test keys. The plan and price IDs stay the same.
 
 ## Learn more
 
