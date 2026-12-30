@@ -1,9 +1,13 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { getMemberSession } from "@memberstack/server/next";
+import { TestModeNote } from "@/components/test-mode-note";
 import { VerifyEmail } from "@/components/verify-email";
 import { proStatus } from "@/lib/access";
-import { proPriceId } from "@/lib/plans";
+import { proPriceId, proPriceLabel } from "@/lib/plans";
 import { BuyButton } from "./buy-button";
+
+export const metadata: Metadata = { title: "Pricing" };
 
 export default async function Pricing() {
   const session = await getMemberSession();
@@ -12,19 +16,32 @@ export default async function Pricing() {
   return (
     <>
       <h1>Pricing</h1>
-      <ul className="cards">
-        <li className="card">
+      <p className="lead">Start free. Upgrade when you want the archive.</p>
+      <ul className="plans">
+        <li className="plan">
           <h2>Free</h2>
-          <p className="muted">Every free issue. All you need is an account.</p>
+          <p className="price">
+            <strong>$0</strong>
+          </p>
+          <ul>
+            <li>Every free issue</li>
+            <li>All you need is an account</li>
+          </ul>
           {!session && <Link href="/signup">Create an account</Link>}
         </li>
-        <li className="card">
+        <li className="plan plan-pro">
           <h2>Pro</h2>
-          {/* Checkout shows the real price. Put yours here once you've set it. */}
-          <p className="muted">The full archive, billed monthly. Cancel any time.</p>
+          <p className="price">
+            <strong>{proPriceLabel}</strong> a month
+          </p>
+          <ul>
+            <li>Every issue, including the full archive</li>
+            <li>New Pro issues as they come out</li>
+            <li>Cancel any time</li>
+          </ul>
           {status === "active" ? (
             <p>
-              You&apos;re on Pro. <Link href="/account">Manage your subscription</Link>
+              You&rsquo;re on Pro. <Link href="/account">Manage your subscription</Link>
             </p>
           ) : session && status === "verify-email" ? (
             <VerifyEmail email={session.member.email} />
@@ -38,6 +55,7 @@ export default async function Pricing() {
           )}
         </li>
       </ul>
+      <TestModeNote />
     </>
   );
 }

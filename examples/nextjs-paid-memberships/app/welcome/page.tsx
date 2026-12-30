@@ -1,8 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { getMemberSession } from "@memberstack/server/next";
 import { VerifyEmail } from "@/components/verify-email";
 import { proStatus } from "@/lib/access";
 import { RefreshOnce, RefreshSoon } from "./refresh";
+
+export const metadata: Metadata = { title: "Welcome" };
 
 /** Where Stripe sends the member after paying. */
 export default async function Welcome() {
@@ -44,7 +47,7 @@ export default async function Welcome() {
 
   return (
     <>
-      <h1>You&apos;re in. Welcome to Pro.</h1>
+      <h1>You&rsquo;re in. Welcome to Pro.</h1>
       <p>
         <Link href="/issues" className="btn">
           Read the archive

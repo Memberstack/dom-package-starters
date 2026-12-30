@@ -4,6 +4,9 @@ A small newsletter site with a members-only archive. People sign up, pay monthly
 Checkout, and read paid issues that are checked **on the server**. Copy it, or point your coding agent
 at it.
 
+**[Try the live demo](https://nextjs-paid-memberships.vercel.app)**. It runs in Test Mode, so you can sign up and pay with
+Stripe's test card, `4242 4242 4242 4242`.
+
 - Email signup, login, logout and password reset
 - A free tier (any account) and a paid tier (Pro)
 - Stripe Checkout, and Stripe's customer portal to cancel or change card
@@ -86,7 +89,7 @@ if (!hasPlan(session, proPlanId())) return json({ error: "This issue needs the P
 | `app/account/page.tsx` | Current plan, end date and the billing portal |
 | `lib/issues.ts` | The demo content. Replace it with your database or CMS, and keep paid content out of public repositories |
 | `lib/access.ts` | Tells "hasn't paid" apart from "paid, but hasn't verified their email" |
-| `lib/plans.ts` | The plan and price IDs |
+| `lib/plans.ts` | The plan and price IDs, and the price shown on the site. Checkout charges the price set in Memberstack, so keep them the same |
 
 ## When someone cancels
 

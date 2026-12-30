@@ -169,7 +169,7 @@ test("paid but unverified: told to verify, never asked to pay twice, then let in
 
   await page.getByRole("link", { name: "Pricing" }).click();
   await expect(page).toHaveURL("/pricing");
-  await expect(page.getByText("You've paid for Pro.").filter({ visible: true })).toBeVisible();
+  await expect(page.getByText("You’ve paid for Pro.").filter({ visible: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "Get Pro" })).toHaveCount(0);
 
   await mock("member", { email, verified: true });
