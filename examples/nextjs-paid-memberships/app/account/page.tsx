@@ -1,9 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { getMember, protect } from "@memberstack/server/next";
 import { VerifyEmail } from "@/components/verify-email";
 import { proStatus } from "@/lib/access";
 import { proPlanId } from "@/lib/plans";
 import { PortalButton } from "./portal-button";
+
+export const metadata: Metadata = { title: "Your account" };
 
 type Props = { searchParams: Promise<{ forceRefetch?: string }> };
 
@@ -37,7 +40,7 @@ export default async function Account({ searchParams }: Props) {
       </dl>
       {needsVerifiedEmail && <VerifyEmail email={session.member.email} />}
       {pro?.status === "REQUIRES_PAYMENT" && (
-        <p className="error">Your last payment didn&apos;t go through. Update your card to get Pro back.</p>
+        <p className="error">Your last payment didn&rsquo;t go through. Update your card to get Pro back.</p>
       )}
       {/* Anyone with billing history can reach the portal, including after they cancel. */}
       {profile?.stripeCustomerId ? <PortalButton /> : <Link href="/pricing">Upgrade to Pro</Link>}

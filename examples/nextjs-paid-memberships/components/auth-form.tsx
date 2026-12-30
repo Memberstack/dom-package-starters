@@ -54,7 +54,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
     <form method="post" onSubmit={onSubmit}>
       <label>
         Email
-        <input name="email" type="email" autoComplete="email" required />
+        <input name="email" type="email" autoComplete="email" spellCheck={false} required />
       </label>
       <label>
         Password

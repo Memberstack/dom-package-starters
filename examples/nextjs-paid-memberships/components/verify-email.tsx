@@ -21,7 +21,7 @@ export function VerifyEmail({ email }: { email: string }) {
   return (
     <div className="notice">
       <p>
-        You&apos;ve paid for Pro. To open it, click the link in the email we sent to <strong>{email}</strong>.
+        You&rsquo;ve paid for Pro. To open it, click the link in the email we sent to <strong>{email}</strong>.
       </p>
       <button type="button" className="btn" onClick={resend}>
         Resend the email

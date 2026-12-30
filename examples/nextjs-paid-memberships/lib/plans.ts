@@ -12,5 +12,8 @@ function readId(name: "PRO_PLAN_ID" | "PRO_PRICE_ID", prefix: string) {
   return value;
 }
 
+/** What the site says Pro costs. Checkout charges the price you set in Memberstack, so keep the two the same. */
+export const proPriceLabel = "$9";
+
 export const proPlanId = () => readId("PRO_PLAN_ID", "pln_");
 export const proPriceId = () => readId("PRO_PRICE_ID", "prc_");

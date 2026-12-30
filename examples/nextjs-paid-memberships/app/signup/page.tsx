@@ -1,7 +1,10 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { RedirectIfLoggedIn } from "@memberstack/server/next/client";
 import { AuthForm } from "@/components/auth-form";
 import { SwitchLink } from "@/components/switch-link";
+
+export const metadata: Metadata = { title: "Sign up" };
 
 export default function SignupPage() {
   return (
