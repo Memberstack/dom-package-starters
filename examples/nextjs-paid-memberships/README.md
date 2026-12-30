@@ -52,6 +52,15 @@ You need Node 20.9 or later and a [Memberstack](https://www.memberstack.com) app
 Sign up at [localhost:3000](http://localhost:3000), open a Pro issue, and pay with Stripe's test card
 `4242 4242 4242 4242`, any future date and any CVC.
 
+## Deploy it to Vercel
+
+Do steps 1 and 2 above first, so you have your keys and plan IDs. Then:
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FMemberstack%2Fdom-package-starters%2Ftree%2Fmain%2Fexamples%2Fnextjs-paid-memberships&project-name=my-membership-site&repository-name=my-membership-site&env=NEXT_PUBLIC_MEMBERSTACK_PUBLIC_KEY%2CMEMBERSTACK_SECRET_KEY%2CPRO_PLAN_ID%2CPRO_PRICE_ID&envDescription=Your%20Memberstack%20Test%20Mode%20keys%2C%20and%20the%20IDs%20of%20your%20paid%20plan%20and%20its%20price.&envLink=https%3A%2F%2Fgithub.com%2FMemberstack%2Fdom-package-starters%2Ftree%2Fmain%2Fexamples%2Fnextjs-paid-memberships%23set-it-up)
+
+Vercel copies this app to your own Git account, asks for the four values in the table, and puts it
+online. Start with your Test Mode keys, and try a purchase with the test card before you go live.
+
 ## How the gate works
 
 A page calls `protect()` before it uses the content:
@@ -109,6 +118,9 @@ keys and take no payments. They don't replace one real purchase in Test Mode bef
 
 Set all four variables on your host, with your live keys in place of the test ones. Live keys start with
 `pk_` and `sk_`, without `sb`. Don't mix live and test keys. The plan and price IDs stay the same.
+
+On Vercel, change them under **Settings → Environment Variables**, then redeploy. The new values don't
+reach a deployment that's already running.
 
 ## Learn more
 
